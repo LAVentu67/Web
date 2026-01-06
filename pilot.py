@@ -141,51 +141,57 @@ AREAS_DATA = {
     "COMERCIAL": [
         {
             "nombre": "Análisis de Ventas",
-            "descripcion": "Tablero ejecutivo de pronóstico de ventas, gestión de la demanda y proyecciones clave por canal.",
+            "descripcion": "Pronóstico de ventas, gestión de la demanda y proyecciones clave por canal.",
             "url": "https://pronostico-ventura-lag.streamlit.app/",
             "imagen_preview": ICON_COMERCIAL_1
         },
         {
             "nombre": "Scorecard Comercial",
-            "descripcion": "Monitoreo consolidado de los Indicadores Clave de Rendimiento (KPIs) para la dirección de Ventas.",
+            "descripcion": "Monitoreo consolidado de los Indicadores Clave de Rendimiento (KPIs) para la dirección Comercial.",
             "url": "https://app.powerbi.com/view?r=eyJrIjoiMGI2M2M4MGItNTczZi00OGI0LWE1N2UtNmVhNTkwYjA5NDE0IiwidCI6ImZiMjhmMWFiLTVkZGQtNGExZC1iNjA2LTM4YWVjNGViMmI0OCJ9",
             "imagen_preview": ICON_COMERCIAL_2
         },
         {
             "nombre": "Benchmarking de Competencia",
-            "descripcion": "Análisis comparativo de métricas de precio, costo y valor frente al segmento de mercado.",
+            "descripcion": "Análisis comparativo de métricas de precio, costo y valor frente al segmento respectivo de mercado.",
             "url": "https://venturabbenchmarkinlga.streamlit.app/",
             "imagen_preview": ICON_COMERCIAL_1
         },
         {
             "nombre": "Cobranza y Cartera",
-            "descripcion": "Control detallado de la cartera vencida, eficiencia de cobro y días de crédito pendientes (DSO).",
+            "descripcion": "Control de la cartera de cobranza, eficiencia de cobro y días de crédito superado.",
             "url": "https://app.powerbi.com/view?r=eyJrIjoiZDViNjc0OTUtYmRiZS00YjdjLTgzZGQtYjIyOTFlOTk4ZjAxIiwidCI6ImZiMjhmMWFiLTVkZGQtNGExZC1iNjA2LTM4YWVjNGViMmI0OCJ9",
             "imagen_preview": ICON_COMERCIAL_2
         },
         {
             "nombre": "Índices de Precios",
-            "descripcion": "Visualización de tendencias, sensibilidad y comparativas de precios internos y de mercado (IPMs).",
+            "descripcion": "Visualización de tendencias, sensibilidad y comparativas de precios promedio.",
             "url": "https://app.powerbi.com/view?r=eyJrIjoiYzk3NWZhODYtODM4MC00NjMyLTkyNWEtOTQ5YjA3YjAzZmVjIiwidCI6ImZiMjhmMWFiLTVkZGQtNGExZC1iNjA2LTM4YWVjNGViMmI0OCJ9",
             "imagen_preview": ICON_COMERCIAL_1
         },
         {
             "nombre": "Pendientes de Comercializar",
-            "descripcion": "Monitoreo de inventario sin asignación comercial y análisis de la rotación potencial.",
+            "descripcion": "Monitoreo de inventario sin asignación comercial y análisis de la rotación.",
             "url": "https://app.powerbi.com/view?r=eyJrIjoiMmJlNjliZWItNmM5Mi00NThjLWE3MWYtMzA2NGEzZmMzZTRkIiwidCI6ImZiMjhmMWFiLTVkZGQtNGExZC1iNjA2LTM4YWVjNGViMmI0OCJ9",
             "imagen_preview": ICON_COMERCIAL_2
         },
         {
             "nombre": "Modelo Econométrico",
-            "descripcion": "Análisis predictivo de proyecciones económicas y variables macro sectoriales relevantes.",
+            "descripcion": "Análisis predictivo de proyecciones económicas e indicadores Ventura.",
             "url": "https://lagarciav.shinyapps.io/Prub/",
+            "imagen_preview": ICON_COMERCIAL_1
+        },
+         {
+            "nombre": "Comercialización de Unidades",
+            "descripcion": "Comercializacion anual y estrategi de corralones",
+            "url": "https://estrategiacorralones.streamlit.app/",
             "imagen_preview": ICON_COMERCIAL_1
         },
     ],
     "TRASLADOS": [
         {
             "nombre": "Scorecard Traslados",
-            "descripcion": "Visión consolidada de los KPIs de rendimiento, eficiencia y costos de la flota de transporte.",
+            "descripcion": "KPIs de rendimiento, eficiencia y costos de la flota de traslados.",
             "url": "https://app.powerbi.com/view?r=eyJrIjoiOTM1MTcyNGEtNWY0Zi00MDYyLTg1ZTQtZTNhNGI2Zjg4N2ZmIiwidCI6ImZiMjhmMWFiLTVkZGQtNGExZC1iNjA2LTM4YWVjNGViMmI0OCJ9",
             "imagen_preview": ICON_TRASLADOS
         },
@@ -199,7 +205,7 @@ AREAS_DATA = {
     "SUCURSALES": [
         {
             "nombre": "Scorecard Sucursales",
-            "descripcion": "Métricas consolidadas de desempeño financiero y operativo por punto de venta o región.",
+            "descripcion": "Métricas de desempeño operativo por punto de región.",
             "url": "https://app.powerbi.com/view?r=eyJrIjoiZWZhYTkzOTctODM5MC00ZDI1LTk4YzItYjJiMWQ4Y2JkYmUxIiwidCI6ImZiMjhmMWFiLTVkZGQtNGExZC1iNjA2LTM4YWVjNGViMmI0OCJ9",
             "imagen_preview": ICON_SUCURSALES
         },
@@ -315,4 +321,4 @@ else:
 
 # --- FOOTER ---
 st.markdown("<hr style='border: 1px solid #ced4da; margin-top: 50px;'>", unsafe_allow_html=True)
-st.markdown('<p style="text-align: center; color: #6c757d; font-size: 0.85em;">Plataforma de Inteligencia de Negocios Corporativa | Desarrollado por el equipo de Analítica Avanzada | &copy; 2024</p>', unsafe_allow_html=True)
+st.markdown('<p style="text-align: center; color: #6c757d; font-size: 0.85em;">Portal de Inteligencia de Negocios Ventura | Desarrollado por BI </p>', unsafe_allow_html=True)
