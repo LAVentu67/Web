@@ -34,29 +34,29 @@ body { font-family: 'Roboto', sans-serif; background-color: var(--app-bg-color);
 .header-logo {
     position: absolute;
     left: 40px;
-    /* CAMBIO 2: Aumento de la longitud para hacerlo rectangular */
+    /* */
     width: 100px; 
     height: 70px;
-    object-fit: contain; /* Asegura que la imagen se ajuste dentro de las dimensiones */
+    object-fit: contain; /* Asegura que la imagen se ajuste */
     background-color: var(--white);
     padding: 8px;
     border-radius: 12px;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 .header-title {
-    font-size: 4.0em; /* ¡Muy grande! */
+    font-size: 4.0em; //
     font-weight: 900;
     line-height: 1.1;
     text-transform: uppercase;
     letter-spacing: 3px;
 }
 
-/* Ocultar elementos nativos de Streamlit */
+/**/
 [data-testid="stSidebar"] { display: none; }
 [data-testid="stHeader"] { display: none; }
 [data-testid="stToolbar"] { visibility: hidden;}
 
-/* Estilo para los botones de navegación (Áreas) */
+/* */
 .stButton>button {
     background-color: var(--secondary-color);
     color: white;
@@ -68,7 +68,7 @@ body { font-family: 'Roboto', sans-serif; background-color: var(--app-bg-color);
     transition: all 0.3s ease;
     font-size: 1.05em; /* Ligeramente más grande */
 }
-/* Estilo del botón seleccionado (activo) */
+/* */
 .selected-button > button {
     background-color: var(--primary-color) !important;
     border: 4px solid #f0f2ff !important;
@@ -76,20 +76,20 @@ body { font-family: 'Roboto', sans-serif; background-color: var(--app-bg-color);
     transform: scale(1.05);
 }
 
-/* Estilo para los cards/cuadros de producto */
+/* */
 .product-card {
     background-color: var(--white);
     border-radius: 15px;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
     padding: 25px;
     height: 100%;
-    /* Reducir la altura mínima para permitir el ajuste natural */
+    /**/
     min-height: 400px; 
     display: flex;
     flex-direction: column;
     transition: transform 0.3s, box-shadow 0.3s;
     text-align: center;
-    border: 1px solid #e9ecef; /* Borde muy sutil */
+    border: 1px solid #e9ecef; /**/
 }
 .product-card:hover {
     transform: translateY(-10px);
@@ -103,21 +103,21 @@ body { font-family: 'Roboto', sans-serif; background-color: var(--app-bg-color);
 }
 .product-title {
     color: var(--secondary-color);
-    font-size: 1.6em; /* Más grande y prominente */
+    font-size: 1.6em; /**/
     font-weight: 900;
     margin-bottom: 10px;
 }
-/* Estilo para el IFRAME/Vista previa del sitio web */
+/**/
 .preview-iframe {
-    width: 100%; /* Cubre el ancho del contenedor */
-    /* CAMBIO 1: Reducción de la altura del iFrame para que el card se vea menos extendido */
+    width: 100%; /* */
+    /*  */
     height: 170px; 
     object-fit: contain;
     border-radius: 10px;
     border: 3px solid var(--primary-color); /* Borde de color principal */
     margin: 15px 0;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background-color: #f0f2ff; /* Fondo para si no carga */
+    background-color: #f0f2ff; /* */
 }
 .description-text {
     font-size: 1.0em;
@@ -130,7 +130,7 @@ body { font-family: 'Roboto', sans-serif; background-color: var(--app-bg-color);
 </style>
 """, unsafe_allow_html=True)
 
-# --- DATOS DE NAVEGACIÓN (Con Placeholders de Imagen) ---
+# --- DATOS DE NAVEGACIÓN ---
 ICON_COMERCIAL_1 = "https://i.imgur.com/gK9q0nN.png"
 ICON_COMERCIAL_2 = "https://i.imgur.com/t4hDq8Z.png"
 ICON_TRASLADOS = "https://i.imgur.com/R8k7Kj0.png"
@@ -226,29 +226,25 @@ AREAS_DATA = {
     ],
 }
 
-# --- ESTADO DE SESIÓN PARA LA NAVEGACIÓN ---
+
 if 'area_seleccionada' not in st.session_state:
     st.session_state['area_seleccionada'] = list(AREAS_DATA.keys())[0]
 
-# --- FUNCIÓN PARA EL CUADRO DE PRODUCTO MODIFICADO (con iFrame) ---
+
 def crear_product_card(producto):
-    """Genera el HTML para un cuadro de producto usando un iFrame como vista previa."""
+    """"""
 
     url_to_preview = producto['url'] if producto['url'] != "#" else "about:blank"
     
-    # CAMBIO 3: Manejo especial para URLs de Streamlit
-    # Streamlit Cloud por defecto no se permite incrustar en IFrames a menos que se use la versión 'embed'
+ 
     if "streamlit.app" in url_to_preview:
-        # Reemplazamos la URL normal por su versión de incrustación
-        # Esto generalmente se logra añadiendo ?embed=true al final
         url_to_preview += "?embed=true"
     
-    # Si la URL es '#', usamos un placeholder o una imagen por defecto
+  
     elif producto['url'] == "#":
         url_to_preview = "about:blank"
 
 
-    # La altura se controla en el CSS (.preview-iframe)
     card_html = f"""
     <a href="{producto['url']}" target="_blank" class="product-link">
         <div class="product-card">
@@ -261,9 +257,7 @@ def crear_product_card(producto):
     return card_html
 
 
-# --- CUERPO PRINCIPAL DE LA PÁGINA ---
-
-# --- BANNER DEL TÍTULO (Centrado y Grande) ---
+# --- BANNER DEL TÍTULO  ---
 st.markdown(
     f"""
     <div class="main-header-banner">
@@ -297,7 +291,6 @@ for i, area in enumerate(areas_keys):
 
 st.markdown("<hr style='border: 1px solid var(--secondary-color); margin-top: 25px;'>", unsafe_allow_html=True)
 
-# --- CONTENIDO DINÁMICO (Productos del Área Seleccionada) ---
 
 area_actual = st.session_state['area_seleccionada']
 
@@ -306,14 +299,13 @@ st.markdown(f'<h2 style="color: var(--primary-color); margin-bottom: 30px; borde
 productos = AREAS_DATA.get(area_actual, [])
 
 if productos:
-    # Mostrar 3 productos por fila
+   
     num_productos = len(productos)
     cols = st.columns(3)
 
     for i, producto in enumerate(productos):
         with cols[i % 3]:
-            # **Importante:** La vista previa incrustada (iframe) solo funcionará si
-            # la URL del tablero permite ser incrustada (no tiene restricciones de X-Frame-Options).
+         
             st.markdown(crear_product_card(producto), unsafe_allow_html=True)
             st.markdown("<br>", unsafe_allow_html=True)
 else:
